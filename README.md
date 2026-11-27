@@ -55,8 +55,8 @@ Replete communicates by sending and receiving command and result messages. Messa
 
 A __command__ message is an object with the following properties:
 
-- __source__: The source code to be evaluated, as a string. The source may contain import and export statements.
-- __locator__: The locator of the module containing the source. It is required if the source contains any relative imports.
+- __source__: The source code to be evaluated, as a string. The source may contain import and export statements. If undefined, the whole module specified by the locator is evaluated.
+- __locator__: The locator of the module containing the source. It is required if the source contains any relative imports or if no source is provided.
 - __platform__: Either `"browser"`, `"node"`, `"deno"`, `"bun"`, or `"tjs"`. This property determines which REPL evaluates the source.
 - __scope__: The name of the scope, which can be any string. If undefined, the scope `""` is chosen. The scope is created if it does not exist.
 - __id__: If defined, this property is copied verbatim onto the corresponding result messages. It can be used to associate a result with its command. It can be any value.
@@ -258,7 +258,7 @@ Same as `options.node_env`, but for the Txiki REPL.
 The remaining configuration options apply to all of the REPLs.
 
 #### options.command(_message_)
-Modifies a command _message_ prior to evaluation, for example by transforming its source code or locator. The returned Promise resolves to the modified message, with the "source" property containing JavaScript source code.
+Modifies a command _message_ prior to evaluation, for example by transforming its source code or locator. The returned Promise resolves to the modified message, with the "source" property (if defined) containing JavaScript source code.
 
     options.command({
         source: "1 < 2 < 3",

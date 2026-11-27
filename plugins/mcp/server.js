@@ -112,9 +112,9 @@ statements and other module syntax. Imports will be resolved relative to the
 
 Instances of 'import.meta.main' in evaluated source will be replaced
 with 'true'. This can be leveraged to conditionally run module scaffolding such
-as demos or tests. To run a module in this way, provide the file's text as
-the 'source' parameter and its file URL as the 'locator'. __Do not__ import
-such modules from a wrapper script, as the scaffolding will not run.
+as demos or tests. To run a module in this way, omit the 'source' parameter and
+provide the module's file URL as the 'locator'. __Do not__ import such modules
+from a wrapper script, as the scaffolding will not run.
 
 There is no need to catch errors and log them. Any uncaught exceptions or
 unhandled Promise rejections will be reported as "err" results.
@@ -127,7 +127,9 @@ unhandled Promise rejections will be reported as "err" results.
                 type: "string",
                 description: (
                     "The source code to be evaluated, usually JavaScript."
-                    + " It may contain import and export statements. Required."
+                    + " It may contain import and export statements. If "
+                    + " undefined, the whole module specified by the locator is"
+                    + " evaluated."
                 )
             },
             locator: {
@@ -135,7 +137,7 @@ unhandled Promise rejections will be reported as "err" results.
                 description: (
                     "The file URL of the module containing the"
                     + " source, if any. Required if the source contains"
-                    + " relative import specifiers, or lives in a file on disk."
+                    + " relative import specifiers or is undefined."
                 )
             },
             platform: {

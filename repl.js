@@ -1929,6 +1929,17 @@ function make_repl(capabilities, on_start, on_eval, on_stop, specify) {
             capabilities.command
         ).then(
             function (message) {
+                return (
+                    message.source === undefined
+                    ? read(message.locator).then(function (source) {
+                        message.source = source;
+                        return message;
+                    })
+                    : message
+                );
+            }
+        ).then(
+            function (message) {
                 const tree = parse_module(message.source);
                 const top_analysis = analyze_top(tree);
                 const module_analysis = analyze_module(tree);
