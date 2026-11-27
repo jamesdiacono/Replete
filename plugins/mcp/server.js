@@ -223,6 +223,11 @@ function close() {
 function stop() {
     close();
     if (subprocess !== undefined) {
+
+// An "exit" event is emitted once the process is killed but that is no longer a
+// problem.
+
+        subprocess.removeAllListeners("exit");
         subprocess.kill();
         subprocess = undefined;
     }
